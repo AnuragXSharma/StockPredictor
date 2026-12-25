@@ -70,11 +70,7 @@ Supporting metrics: RMSE, MAPE and direction accuracy.
 | **Calendar effects** | None reliable. The median return is close to 0% on every weekday, and 52.4% of all days were up days. |
 | **Autocorrelation** | Prices are strongly autocorrelated, but daily returns are not: tomorrow's price is close to today's, but the change is hard to predict. |
 | **Baseline model** | Linear Regression puts a weight of +1.04 on today's close and ≤ 0.13 on every other feature, so it effectively copies the naive forecast. |
-- **Data quality:** no missing values, no duplicate rows or dates, and every consistency check passed (High ≥ Open/Close ≥ Low, positive prices and volume, no unexpected gaps).
-- **Price trend:** AAPL fell through 2022 to a low of about $125 in early 2023, then trended up to about $358 at its high in late 2026 (about $342 at the end of the data).
-- **Returns:** the average daily return is +0.07% with a standard deviation of 1.76%. The distribution has strong fat tails (excess kurtosis 6.8): extreme days are much more common than a normal distribution predicts. Volatility comes in clusters, and the biggest burst was April 2025.
-- **Outliers:** 66 days (5.3%) fall outside the IQR whiskers and 14 days are more than 3 standard deviations from the mean. The largest were **+15.3% on Apr 9, 2025** (the tariff-pause rally) and **−9.3% on Apr 3, 2025** (the tariff sell-off). They are real events, so they were kept.
-- **By year:** 2022 was the most volatile year for typical days (IQR of daily returns ≈ 3.0%). 2025 had the calmest typical days (IQR ≈ 1.3%) but the most extreme days (31 outliers), driven by the April 2025 tariff swings.
+
 - **Volume** is related to the *size* of daily moves (correlation 0.44 with the absolute return) but not their *direction* (−0.01).
 - **No reliable calendar effect:** the median return is close to 0% on every weekday, and up days make up 52.4% of all days overall. Monthly averages vary, but 5 years is too few to trust them.
 - **Autocorrelation:** prices are strongly autocorrelated, but daily returns are not. Tomorrow's price is close to today's, but the change is hard to predict.
