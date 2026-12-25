@@ -80,7 +80,6 @@ Supporting metrics: RMSE, MAPE and direction accuracy.
 ## Next steps
 - Model **daily returns** instead of price levels, then convert back to price.
 - Add **ARIMA, Ridge, Random Forest and Gradient Boosting**, with technical indicators and market context (S&P 500, VIX).
-- Use **walk-forward validation** (monthly retraining)
 - Compare forecast horizons of 1, 5 and 20 trading days.
 
 ## Repository structure
