@@ -15,18 +15,19 @@ Time Series Analysis (ARIMA): To forecast future closing prices based on histori
 Linear Regression: To establish a simple baseline model using historical prices to predict future closing prices.
 Model Evaluation: To compare predicted prices with actual prices using Mean Absolute Error (MAE) and determine how well the model performs on unseen data.
 Methodology
-#Data cleaning: checked for missing values (prices forward-filled, volume median-filled), removed duplicate rows and dates, and checked that High ≥ Open/Close ≥ Low with positive prices and volume.
+# Data cleaning:
+checked for missing values (prices forward-filled, volume median-filled), removed duplicate rows and dates, and checked that High ≥ Open/Close ≥ Low with positive prices and volume.
 Outlier analysis: applied the IQR and |z| > 3 rules to daily returns and volume. The extreme days are real market events, so they were kept.
 Feature engineering: daily and log returns, 20/50/200-day moving averages, 20-day volatility, intraday range, overnight gap, RSI(14), volume z-score, calendar variables (weekday, month, year), up/down direction, lagged closes, and the target (next-day close).
 EDA: price trend and volume, return distribution and volatility, weekday/month/direction views, yearly performance, feature correlations, and autocorrelation.
 Baseline modeling: time-ordered 80/20 train/test split; a naive persistence model (tomorrow = today) and a Linear Regression on lagged closes, moving averages, volatility, range and volume.
-Evaluation metric
+# Evaluation metric
 Mean Absolute Error (MAE) in US dollars is the average size of the forecast error.
 Interpretable: "MAE = $X" means the forecast is off by $X per day on average.
 Robust: less sensitive than RMSE to the outlier days found in the EDA.
 Fits the goal: the project asks how close the forecast price is to the actual price.
 Supporting metrics: RMSE, MAPE and direction accuracy.
-#Summary of findings
+# Summary of findings
 Model (test period)	MAE ($)	MAPE (%)	Direction accuracy
 Naive (tomorrow = today)	NAIVE_MAE	NAIVE_MAPE	n/a
 Linear Regression	LR_MAE	LR_MAPE	LR_DIR
@@ -38,7 +39,7 @@ Autocorrelation: prices are strongly autocorrelated, but daily returns are not. 
 Baseline: Linear Regression's MAE is LR_VS_NAIVE the naive forecast. It relies almost entirely on today's close. The naive MAE of $NAIVE_MAE is the benchmark the final models must beat.
 ![Price and volume](images/price_volume.png)
 ![Baseline predictions](images/baseline_predictions.png)
-Next steps
+# Next steps
 Model daily returns instead of price levels, then convert back to price.
 Add ARIMA, Ridge, Random Forest and Gradient Boosting, with technical indicators and market context (S&P 500, VIX).
 Use walk-forward validation (monthly retraining) and a Diebold–Mariano test to check whether any gain over the naive baseline is statistically significant.
